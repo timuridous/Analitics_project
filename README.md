@@ -94,3 +94,20 @@ Analitics_project/
    ```
 4. **Explore in Power BI:**
    Open `macro_analytics.pbix` in Power BI Desktop and refresh the PostgreSQL connection if needed.
+
+
+## Data Quality & Sensitivity Analysis
+
+A methodological audit was conducted to evaluate the impact of different market trading calendars on cross-asset correlations.
+
+- Calendar-day observations: 3,272
+- Common trading-date observations: 2,252
+- Original Crypto–S&P 500 correlation: 0.3079
+- Calendar-aligned correlation: 0.3269
+- Relative change: +6.17%
+
+The largest annual difference in Bitcoin–S&P 500 correlation was observed in 2021, when the coefficient decreased from 0.3274 to 0.2616.
+
+The analysis demonstrates that correlation estimates are sensitive to data alignment methodology, although the main historical patterns remained broadly consistent.
+
+Limitations: matching trading dates does not guarantee synchronized market closing times, and the statistical significance of the differences has not been evaluated.
