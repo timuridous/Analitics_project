@@ -71,3 +71,60 @@ macro_groups.reset_index().to_csv("fact_macro_group_comparison.csv", index=False
 print(f"done {len(fact_prices)} rows in fact_daily_asset_prices.csv")
 print(f"Comparison table of ({len(macro_groups)} days) saved in fact_macro_group_comparison.csv")    
 
+# DATA QUALITY AUDIT
+
+# Prices observed on common dates
+common_prices = pivot_close[expected_codes].dropna()
+
+# Returns calculated AFTER aligning dates
+aligned_returns = common_prices.pct_change().dropna()
+
+# Original returns on the same dates
+original = returns_df.loc[aligned_returns.index]
+
+print("\nOriginal correlation:")
+print(original["BTC"].corr(original["SP500"]))
+
+print("\nAligned correlation:")
+print(aligned_returns["BTC"].corr(
+    aligned_returns["SP500"]
+))
+
+print("\nNumber of observations:")
+print("Calendar days:", len(returns_df))
+print("Common trading dates:", len(aligned_returns))
+
+for year in aligned_returns.index.year.unique():
+    old = original[original.index.year == year]
+    new = aligned_returns[
+        aligned_returns.index.year == year
+    ]
+
+    old_corr = old["BTC"].corr(old["SP500"])
+    new_corr = new["BTC"].corr(new["SP500"])
+
+    print(
+        f"{year}: Original={old_corr:.4f}, "
+        f"Aligned={new_corr:.4f}, "
+        f"Difference={new_corr - old_corr:+.4f}"
+    )
+    aligned_crypto = (
+    aligned_returns["BTC"] +
+    aligned_returns["ETH"]
+) / 2
+
+print("Dashboard correlation:",
+      macro_groups["Crypto_Return"].corr(
+          macro_groups["SP500_Return"]
+      ))
+
+print("Original matched dates:",
+      macro_groups.loc[aligned_returns.index,
+          "Crypto_Return"].corr(
+          aligned_returns["SP500"]
+      ))
+
+print("Aligned crypto correlation:",
+      aligned_crypto.corr(
+          aligned_returns["SP500"]
+      ))
